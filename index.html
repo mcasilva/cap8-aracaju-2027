@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAP-VIII em Aracaju (Outubro/2027) — Estudo de Hospedagem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-sand: #faf7f2;
+      --bg-card: #ffffff;
+      --bg-alt: #f2ece1;
+      --ink: #17252a;
+      --ink-muted: #52616b;
+      --ocean: #0f5c6e;
+      --ocean-dark: #093b47;
+      --ocean-light: #e3f1f4;
+      --coral: #d96b43;
+      --coral-light: #fbeae3;
+      --gold: #c58b2a;
+      --gold-light: #fdf4e3;
+      --border: #e5dec9;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(23, 37, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-sand);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Hero Editorial */
+    header.hero {
+      background: linear-gradient(135deg, var(--ocean-dark) 0%, var(--ocean) 65%, #197b8c 100%);
+      color: #fff;
+      padding: 3.5rem 1.5rem 4.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header.hero::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 36px;
+      background: var(--bg-sand);
+      border-radius: 36px 36px 0 0;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+    }
+
+    header.hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 0.85rem;
+      max-width: 820px;
+    }
+
+    header.hero p.subtitle {
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 740px;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hero-pill {
+      background: rgba(9, 59, 71, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 0.55rem 1rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    .hero-pill strong {
+      color: #ffd584;
+    }
+
+    /* Sticky Navigation */
+    nav.tabs-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+    }
+
+    .tabs-wrapper {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs-wrapper::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-alt);
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      background: var(--ocean);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 92, 110, 0.22);
+    }
+
+    /* Main Content */
+    main {
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      margin-bottom: 1.75rem;
+    }
+    .section-header h2 {
+      font-size: 1.85rem;
+      color: var(--ocean-dark);
+      margin-bottom: 0.35rem;
+    }
+    .section-header p {
+      color: var(--ink-muted);
+      max-width: 780px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.75rem;
+      background: var(--bg-card);
+      padding: 0.9rem 1.1rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .filter-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-right: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-sand);
+      color: var(--ink);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-chip.active, .filter-chip:hover {
+      background: var(--ocean-light);
+      border-color: var(--ocean);
+      color: var(--ocean-dark);
+    }
+
+    /* Hotel Cards Grid */
+    .hotels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .hotel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hotel-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(23, 37, 42, 0.1);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 215px;
+      background: #dce6e8;
+      overflow: hidden;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .hotel-card:hover .card-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .tag-profile {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(23, 37, 42, 0.82);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .tag-score {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--ocean);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .card-body {
+      padding: 1.35rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-location {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--coral);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+    }
+
+    .price-box {
+      background: var(--bg-sand);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      margin: 0.6rem 0 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .price-main {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ocean-dark);
+    }
+    .price-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+    .price-total {
+      text-align: right;
+    }
+    .price-total strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    .card-highlights {
+      list-style: none;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-bottom: 1.1rem;
+      flex: 1;
+    }
+    .card-highlights li {
+      padding-left: 1.25rem;
+      position: relative;
+      margin-bottom: 0.4rem;
+    }
+    .card-highlights li::before {
+      content: "•";
+      color: var(--ocean);
+      font-weight: 700;
+      position: absolute;
+      left: 0.2rem;
+    }
+
+    .alert-pill {
+      font-size: 0.8rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+    .alert-warn {
+      background: var(--gold-light);
+      color: #7c5310;
+      border: 1px solid #f0d7a3;
+    }
+    .alert-info {
+      background: var(--ocean-light);
+      color: var(--ocean-dark);
+      border: 1px solid #bfe0e7;
+    }
+    .alert-danger {
+      background: var(--coral-light);
+      color: #8c3819;
+      border: 1px solid #f2c3b1;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--ocean);
+      color: #fff;
+      flex: 1;
+    }
+    .btn-primary:hover {
+      background: var(--ocean-dark);
+    }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--ink);
+    }
+    .btn-outline:hover {
+      background: var(--bg-alt);
+    }
+
+    /* Comparison Table */
+    .table-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 960px;
+      font-size: 0.88rem;
+    }
+    th {
+      background: var(--ocean-dark);
+      color: #fff;
+      text-align: left;
+      padding: 0.95rem 1rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td {
+      background: #fcfaf6;
+    }
+    tr:hover td {
+      background: var(--ocean-light);
+    }
+
+    /* Contracting Model Section (Grupo vs Individual) */
+    .compare-models {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .model-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+    .model-box.featured {
+      border: 2px solid var(--ocean);
+    }
+    .model-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+    }
+    .model-box h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+      color: var(--ocean-dark);
+    }
+    .model-list {
+      list-style: none;
+      margin-top: 1rem;
+    }
+    .model-list li {
+      margin-bottom: 0.65rem;
+      padding-left: 1.5rem;
+      position: relative;
+      font-size: 0.92rem;
+    }
+    .model-list li.pro::before {
+      content: "✓";
+      color: #1b7a56;
+      font-weight: 700;
+      position: absolute;
+      left: 0;
+    }
+    .model-list li.con::before {
+      content: "!";
+      color: var(--coral);
+      font-weight: 700;
+      position: absolute;
+      left: 0.2rem;
+    }
+
+    /* Hotel Detail View */
+    .detail-hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+    .detail-gallery {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 6px;
+      height: 320px;
+      background: var(--border);
+    }
+    .detail-gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .detail-gallery-side {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 6px;
+    }
+    @media (max-width: 768px) {
+      .detail-gallery {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .detail-gallery > img { height: 220px; }
+      .detail-gallery-side { grid-template-columns: 1fr 1fr; grid-template-rows: 130px; }
+    }
+
+    .detail-content {
+      padding: 1.75rem;
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+    .info-panel {
+      background: var(--bg-sand);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+    .info-panel h4 {
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ocean-dark);
+      margin-bottom: 0.65rem;
+    }
+    .info-panel p, .info-panel li {
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+    .info-panel ul {
+      padding-left: 1.1rem;
+    }
+
+    .photo-note {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="badge-top">CAP-VIII • Reencontro Nacional 2027</div>
+      <h1>Aracaju (SE): Panorama de Hospedagem para o Grupo</h1>
+      <p class="subtitle">
+        Material preliminar para reflexão e alinhamento dos colegas. Reúne os dados levantados nos portais de reserva, as primeiras cotações recebidas dos hotéis e os pontos de atenção sobre o formato de contratação.
+      </p>
+      <div class="hero-pills">
+        <div class="hero-pill">📅 <strong>20 a 24 de outubro de 2027</strong> (4 noites)</div>
+        <div class="hero-pill">👥 <strong>25 a 30 participantes</strong> (~13 a 15 aptos duplos)</div>
+        <div class="hero-pill">☕ <strong>Café da manhã</strong> incluído em todas as opções</div>
+        <div class="hero-pill">🎯 <strong>Objetivo:</strong> selecionar finalistas ou definir formato</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-nav" aria-label="Navegação principal">
+    <div class="tabs-wrapper">
+      <button class="tab-btn active" data-tab="visao-geral">1. Visão Geral &amp; Cards</button>
+      <button class="tab-btn" data-tab="comparativo">2. Tabela Comparativa</button>
+      <button class="tab-btn" data-tab="contratacao">3. Grupo vs. Individual</button>
+      <button class="tab-btn" data-tab="detalhes">4. Ficha Detalhada por Hotel</button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ABA 1: VISÃO GERAL -->
+    <section id="visao-geral" class="tab-panel active">
+      <div class="section-header">
+        <h2>Opções Pesquisadas em Aracaju e Região</h2>
+        <p>Filtre por perfil de localização e proposta para comparar tarifas de balcão/pesquisa com as condições comerciais enviadas pelos hotéis para o grupo.</p>
+      </div>
+
+      <div class="filter-bar">
+        <span class="filter-label">Filtrar perfil:</span>
+        <button class="filter-chip active" data-filter="all">Todos (8)</button>
+        <button class="filter-chip" data-filter="orla">Orla de Atalaia (5)</button>
+        <button class="filter-chip" data-filter="retiro">Praia Afastada / Resort (2)</button>
+        <button class="filter-chip" data-filter="urbano">Bairro Nobre / Shopping (1)</button>
+      </div>
+
+      <div class="hotels-grid" id="hotelsGrid"></div>
+    </section>
+
+    <!-- ABA 2: TABELA COMPARATIVA -->
+    <section id="comparativo" class="tab-panel">
+      <div class="section-header">
+        <h2>Matriz Consolidada: Pesquisa vs. Cotação de Grupo</h2>
+        <p>Cruzamento entre a pesquisa preliminar (tarifas de referência e notas Booking.com) e as propostas formais recebidas até dezembro de 2026.</p>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Hotel</th>
+              <th>Localização</th>
+              <th>Nota Booking</th>
+              <th>Diária Ref. (Pesquisa)</th>
+              <th>Cotação Grupo (Diária Duplo)</th>
+              <th>Pacote 4 Noites (Apto Duplo)</th>
+              <th>Pagamento e Cancelamento (Grupo)</th>
+              <th>Prazo / Validade</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ABA 3: CONTRATAÇÃO EM GRUPO VS INDIVIDUAL -->
+    <section id="contratacao" class="tab-panel">
+      <div class="section-header">
+        <h2>Ponto de Reflexão: Bloqueio em Grupo vs. Reserva Individual</h2>
+        <p>As respostas recebidas dos hotéis revelam uma característica importante do mercado hoteleiro para eventos com mais de um ano de antecedência: <strong>as tarifas de grupo exigem pagamento antecipado e não são reembolsáveis</strong>. Vale ponderar dois caminhos antes de fechar contrato.</p>
+      </div>
+
+      <div class="compare-models">
+        <div class="model-box featured">
+          <span class="model-tag" style="background: var(--ocean-light); color: var(--ocean-dark);">Modelo A • Negociação Coletiva</span>
+          <h3>Bloqueio de Grupo com Contrato</h3>
+          <p style="font-size:0.92rem; color: var(--ink-muted);">
+            O grupo firma contrato único (mínimo de 12 a 15 apartamentos) garantindo tarifa congelada para outubro de 2027 e eventual cortesia a partir de 20 quartos.
+          </p>
+          <ul class="model-list">
+            <li class="pro"><strong>Tarifa protegida contra inflação:</strong> trava o preço hoje para daqui a quase 2 anos (ex.: Arcus a R$ 384/dia ou Aquários a R$ 500/dia).</li>
+            <li class="pro"><strong>Todos no mesmo hotel:</strong> garante disponibilidade conjunta em período de alta procura.</li>
+            <li class="pro"><strong>Facilidade para espaços de convivência:</strong> abre porta para negociar sala ou área reservada (como no Del Mar ou Quality).</li>
+            <li class="con"><strong>Pagamento 100% antecipado:</strong> Celi, Del Mar e Aquários exigem quitação integral antecipada; Aruanã pede 50% no ato e 50% até 30 dias antes.</li>
+            <li class="con"><strong>Tarifa NÃO reembolsável:</strong> em caso de desistência de algum colega, o hotel não devolve o valor (exige repasse da vaga a outro interessado).</li>
+            <li class="con"><strong>Prazos imediatos:</strong> Celi deu prazo até 14/12/2026; Del Mar e Aruanã até 05/01/2027.</li>
+          </ul>
+        </div>
+
+        <div class="model-box">
+          <span class="model-tag" style="background: var(--gold-light); color: #7c5310;">Modelo B • Flexibilidade Individual</span>
+          <h3>Hotel Âncora + Reserva Individual</h3>
+          <p style="font-size:0.92rem; color: var(--ink-muted);">
+            O grupo elege 1 hotel principal de referência (e 1 alternativa vizinha na Orla de Atalaia) e cada participante faz sua própria reserva pelo site do hotel ou Booking.com.
+          </p>
+          <ul class="model-list">
+            <li class="pro"><strong>Cancelamento grátis até a véspera:</strong> tarifas flexíveis na Booking/site permitem cancelar sem multa em caso de imprevisto médico ou familiar.</li>
+            <li class="pro"><strong>Pagamento só no check-in (ou parcelado no cartão):</strong> ninguém precisa desembolsar o valor integral com 10 a 22 meses de antecedência.</li>
+            <li class="pro"><strong>Liberdade de categoria:</strong> cada casal escolhe quarto standard, luxo, frente mar ou triplo conforme sua preferência.</li>
+            <li class="pro"><strong>Sem risco de gestão financeira:</strong> evita centralizar cobranças, contratos e rateios na comissão organizadora.</li>
+            <li class="con"><strong>Tarifa flutuante:</strong> os preços de 2027 nas plataformas tendem a subir conforme a ocupação avança (e só abrem com ~11 meses de antecedência).</li>
+            <li class="con"><strong>Risco de lotação:</strong> se o grupo demorar a reservar individualmente, parte dos colegas pode precisar ficar em hotel próximo na mesma orla.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-panel" style="background: #fff; border-left: 4px solid var(--coral);">
+        <h4>💡 Sugestão de Encaminhamento para Discussão do Grupo</h4>
+        <p style="margin-bottom: 0.5rem;">
+          1. <strong>Definir o perfil preferido:</strong> Orla de Atalaia (mais prático para caminhar, restaurantes e passeios) vs. Aruanã (pé na areia mais reservado, a 11 km) vs. Quality (urbano ao lado do Shopping RioMar).<br>
+          2. <strong>Escolher entre 2 e 3 hotéis finalistas</strong> para eventual rodada final de negociação (ex.: pedir prorrogação de prazo e flexibilização de cancelamento/substituição de nomes).<br>
+          3. <strong>Decidir o modelo de adesão:</strong> verificar quantos colegas topam compromisso firme e pagamento antecipado agora (Modelo A) ou se a maioria prefere eleger o hotel oficial e reservar individualmente com cancelamento grátis assim que abrir a janela de 2027 (Modelo B).
+        </p>
+      </div>
+    </section>
+
+    <!-- ABA 4: FICHA DETALHADA -->
+    <section id="detalhes" class="tab-panel">
+      <div class="section-header">
+        <h2>Ficha Detalhada de Cada Hotel</h2>
+        <p>Selecione um hotel abaixo para visualizar fotos, estrutura de lazer, valores detalhados e cláusulas da proposta.</p>
+      </div>
+
+      <div class="filter-bar" id="detailSelectorBar"></div>
+      <div id="hotelDetailContainer"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      Material de apoio à organização do Reencontro CAP-VIII • Aracaju (SE) — 20 a 24 de outubro de 2027.<br>
+      Valores e condições sujeitos à confirmação junto às centrais de reservas dos respectivos hotéis.
+    </div>
+  </footer>
+
+  <script>
+    const hotels = [
+      {
+        id: "del-mar",
+        name: "Del Mar Hotel",
+        category: "orla",
+        profileLabel: "Convivência & Orla",
+        location: "Orla de Atalaia / Coroa do Meio",
+        address: "Av. Santos Dumont, 1500 — Coroa do Meio, Aracaju/SE",
+        bookingScore: "8,8",
+        bookingReviews: "3.698 avaliações",
+        refDaily: "R$ 380 a R$ 600",
+        quoteDaily: "R$ 575,00",
+        quotePackage: "R$ 2.300,00",
+        quoteNote: "Pacote NET 4 noites (Apto Standard Duplo) • Mínimo 12 quartos",
+        validity: "05/01/2027 (hospedagem)",
+        alertType: "warn",
+        alertText: "Pagamento 100% antecipado e não reembolsável. Prazo: 05/01/2027.",
+        highlights: [
+          "Ampla área de lazer em frente à Orla de Atalaia, com 2 piscinas (1 infantil), bar e jardins.",
+          "Enviou proposta completa de eventos: Sala Restaurante Jangada (95 m², até 30 pax) por R$ 715/dia.",
+          "Opções de buffet fechado (almoço/jantar) a partir de R$ 134/pessoa (mín. 25 pessoas).",
+          "Check-in 14h / Check-out 12h. Café da manhã incluso."
+        ],
+        paymentPolicy: "Total antecipado junto ao contrato de eventos. Tarifa NET não comissionada.",
+        cancellationPolicy: "Tarifa NÃO reembolsável. Em caso de cancelamento ou no-show, cobrança de 100%.",
+        convivencia: "Excelente área externa de piscinas e bar. Caso queira sala privativa climatizada, o hotel orçou o Restaurante Jangada (R$ 715/dia).",
+        siteUrl: "https://delmarhotel.com.br/",
+        images: [
+          "https://delmarhotel.com.br/wp-content/uploads/2023/08/ghjjkhjk.jpg",
+          "https://cf.bstatic.com/xdata/images/hotel/max1024x768/204680131.jpg?k=dc309a06c7d76897780e67ae1027261f5c74ac7b86e3a15664098a2ec869e8e7&o=",
+          "https://cf.bstatic.com/xdata/images/hotel/max1024x768/663948407.jpg?k=663f0f94a436afb69ac7f253e597b8097a9607045099cad622596b159d957b32&o="
+        ]
+      },
+      {
+        id: "celi",
+        name: "Celi Hotel Aracaju",
+        category: "orla",
+        profileLabel: "Gastronomia & Orla",
+        location: "Praia de Atalaia (Beira-Mar)",
+        address: "Av. Oceânica, 500 — Atalaia, Aracaju/SE",
+        bookingScore: "8,9",
+        bookingReviews: "2.956 avaliações",
+        refDaily: "R$ 366 a R$ 563",
+        quoteDaily: "R$ 576,45",
+        quotePackage: "R$ 2.305,80",
+        quoteNote: "R$ 549,00 + 5% ISS (Apto Classic Vista Cidade — SGL/DBL)",
+        validity: "14/12/2026 (deadline curto)",
+        alertType: "danger",
+        alertText: "Deadline imediato (14/12/2026). Pagamento 100% antecipado (permite parcelas mensais) e não reembolsável.",
+        highlights: [
+          "Localização privilegiada na Orla de Atalaia, reconhecido pelo Restaurante Maramar.",
+          "Piscina ao ar livre com bar, sauna, academia, bilhar e jardim.",
+          "Cortesia: a cada 20 apartamentos pagantes, o 21º é cortesia.",
+          "Permite alteração de período até 60 dias antes do check-in."
+        ],
+        paymentPolicy: "100% antecipado (possibilidade de parcelamento mensal via depósito/PIX até o evento).",
+        cancellationPolicy: "Não faz reembolso de pagamento antecipado. Permite alteração de data até 60 dias antes.",
+        convivencia: "Lobby elegante, área da piscina agradável e salas compatíveis para reunião privativa (confirmar cronograma de eventuais reformas).",
+        siteUrl: "https://celihotel.com.br/",
+        images: [
+          "https://celihotel.com.br/wp-content/uploads/2025/01/Hotel-Beira-Bar-em-Aracaju-Hotel-Celi-Aracaju-2.webp",
+          "https://cf.bstatic.com/xdata/images/hotel/max1024x768/90027468.jpg?k=95516a9a675feef5540effb17fcdd84ba961493d0a72bf17f25888fd527d8281&o=",
+          "https://images.trvl-media.com/lodging/1000000/530000/526900/526880/be3fac3d.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill"
+        ]
+      },
+      {
+        id: "aquarios",
+        name: "Aquários Praia Hotel",
+        category: "orla",
+        profileLabel: "Tradicional na Orla",
+        location: "Orla de Atalaia",
+        address: "Av. Santos Dumont, 1378 — Atalaia, Aracaju/SE",
+        bookingScore: "8,8",
+        bookingReviews: "2.499 avaliações",
+        refDaily: "R$ 383",
+        quoteDaily: "R$ 500,00",
+        quotePackage: "R$ 2.000,00",
+        quoteNote: "Pacote 4 noites SGL/DBL • Apto Triplo: R$ 2.500,00 (R$ 625/dia)",
+        validity: "30/01/2027",
+        alertType: "info",
+        alertText: "Segundo menor preço na Orla de Atalaia e prazo mais folgado (30/01/2027). Pagamento 100% antecipado.",
+        highlights: [
+          "141 apartamentos em frente à Orla de Atalaia, com fácil acesso a restaurantes e feirinha.",
+          "2 piscinas ao ar livre com bar, sauna, salão de jogos e 2 restaurantes climatizados.",
+          "Conta com 7 salões para eventos já consolidados para grupos.",
+          "Check-in 14h / Check-out 12h. Café da manhã incluso."
+        ],
+        paymentPolicy: "100% antecipado via depósito bancário em datas previamente agendadas.",
+        cancellationPolicy: "Orçamento não garante bloqueio automático; condições de cancelamento formalizadas no contrato.",
+        convivencia: "Forte vocação para grupos e convenções, com 7 salões de apoio e área de piscina ampla.",
+        siteUrl: "https://aquarioshotel.com.br/",
+        images: [
+          "https://aquarioshotel.com.br/wp-content/uploads/2017/01/HotelAquarios-4.jpg",
+          "https://cf.bstatic.com/xdata/images/hotel/max1024x768/184060191.jpg?k=470c1a9493c261c8bd75fe4a1fa7307c43b928b9c9895b0ad8da1113ee814ea1&o=",
+          "https://cf.bstatic.com/xdata/images/hotel/max1024x768/110068670.jpg?k=7be0686cb4c0328c1fe68cac1b3c0574768775abcb1e483d742b12ed2c05361d&o="
+        ]
+      },
+      {
+        id: "arcus",
+        name: "ARCUS Hotel by Atlantica",
+        category: "orla",
+        profileLabel: "Menor Tarifa / Custo-Benefício",
+        location: "Coroa do Meio / Atalaia (1 quadra da praia)",
+        address: "Av. Mário Jorge Menezes Vieira, 498 — Atalaia, Aracaju/SE",
+        bookingScore: "8,8",
+        bookingReviews: "4.063 avaliações",
+        refDaily: "R$ 283 a R$ 463",
+        quoteDaily: "R$ 384,00",
+        quotePackage: "R$ 1.536,00",
+        quoteNote: "Diária NET Duplo • Triplo: R$ 444,00/dia (R$ 1.776 pacote)",
+        validity: "30/11/2026 (confirmar prorrogação)",
+        alertType: "info",
+        alertText: "Menor tarifa de todo o levantamento (R$ 1.536 por casal nas 4 noites) e sinal mais leve (30%).",
+        highlights: [
+          "Nota 9,0 no quesito Custo-Benefício no Booking.com.",
+          "Piscina coberta com deck bar, spa/massagem, academia, salão de jogos e lobby bar 24h.",
+          "Garantia de apenas 30% até 10 dias após confirmação do bloqueio (PIX, depósito ou cartão).",
+          "Localizado a uma quadra da orla (não é pé na areia) e tem perfil mais corporativo."
+        ],
+        paymentPolicy: "Sinal de 30% em até 10 dias após o bloqueio (PIX, depósito ou link de cartão).",
+        cancellationPolicy: "Condições finais vinculadas ao termo de bloqueio (a confirmar prazo de saldo e cancelamento).",
+        convivencia: "Dispõe de lounge, deck bar na piscina coberta e salas funcionais.",
+        siteUrl: "https://www.letsatlantica.com.br/hotel/arcus-hotel-aracaju-by-atlantica",
+        images: [
+          "https://atlantica-cdn.s3.us-east-1.amazonaws.com/00+FOTOS+FEED/18/18-fachada.jpg",
+          "https://arcushotel.com.br/img/piscina.jpg",
+          "https://cf.bstatic.com/xdata/images/hotel/max1024x768/401703171.jpg?k=cfa87ba9dcb63a5e6e7891bc094fc5de983827f36d56959957cceacccb12b25f&o="
+        ]
+      },
+      {
+        id: "quality",
+        name: "Quality Hotel Aracaju",
+        category: "urbano",
+        profileLabel: "Conforto Moderno & Shopping",
+        location: "Coroa do Meio (ao lado do Shopping RioMar)",
+        address: "Rua Delmiro Gouveia, 100 — Coroa do Meio, Aracaju/SE",
+        bookingScore: "9,1",
+        bookingReviews: "3.176 avaliações",
+        refDaily: "R$ 394 a R$ 558",
+        quoteDaily: "R$ 529,00",
+        quotePackage: "R$ 2.116,00",
+        quoteNote: "Apto Superior Duplo (NET c/ taxas) • Indiv.: R$ 460 | Triplo: R$ 644",
+        validity: "Consultar revalidação (proposta original de ago/2026)",
+        alertType: "warn",
+        alertText: "2ª melhor nota no Booking (9,1). Não fica na orla (3,8 km de Atalaia), mas é anexo ao Shopping RioMar.",
+        highlights: [
+          "100% reformado, quartos com varanda privativa, piscina semiolímpica e academia.",
+          "Localizado a 200 m do Shopping RioMar (ótimo para refeições variadas e farmácias/lojas).",
+          "Cancelamento/alterações sem ônus até 90 dias antes da chegada do grupo.",
+          "Cláusula contratual prevê possível repasse de alíquotas de IBS/CBS (Reforma Tributária 2027)."
+        ],
+        paymentPolicy: "Entrada na assinatura do contrato; aceita à vista, cartão, PIX ou faturado.",
+        cancellationPolicy: "Sem ônus até 90 dias antes do check-in; após esse prazo, tarifa não reembolsável.",
+        convivencia: "Possui Lounge Bar e 5 salas de eventos (Sala Liderança, Gestão e Lounge para até 150 pax).",
+        siteUrl: "https://www.letsatlantica.com.br/hotel/quality-hotel-aracaju",
+        images: [
+          "https://cf.bstatic.com/xdata/images/hotel/max1024x768/132094395.jpg?k=71d03b79db516967f59d66955d5f351ac8a78d18a4f1e2bd4d391fcdcad7b92e&o=",
+          "https://static.pmweb.com.br/ZaJScpGquGr6fwUbjJtvm6hFfvI=/https://letsimage.s3.amazonaws.com/editor/atlantica/imgs/1746473765272-156888852.jpg",
+          "https://static.zarpo.com.br/cache/d8/af/d8af2fb95049c764eea4cbfb378e0aec.webp"
+        ]
+      },
+      {
+        id: "aruana",
+        name: "Aruanã Eco Praia Hotel",
+        category: "retiro",
+        profileLabel: "Natureza, Pé na Areia & Intimista",
+        location: "Praia de Aruana (11 km da Orla de Atalaia)",
+        address: "Av. Inácio Barbosa, 1000 — Aruana, Aracaju/SE",
+        bookingScore: "8,9",
+        bookingReviews: "2.109 avaliações",
+        refDaily: "R$ 440 a R$ 816",
+        quoteDaily: "R$ 630,00",
+        quotePackage: "R$ 2.520,00",
+        quoteNote: "Deluxe Duplo: R$ 600 + taxas = R$ 630/dia • 15 aptos = R$ 37.800",
+        validity: "05/01/2027",
+        alertType: "warn",
+        alertText: "Atmosfera pé na areia com apenas 58 quartos. Exige transporte (van/Uber) para passeios na orla central.",
+        highlights: [
+          "Pé na areia na tranquila Praia de Aruana, cercado por jardins tropicais e coqueirais.",
+          "Por ter apenas 58 apartamentos, o grupo ocupa cerca de 25% do hotel — clima de retiro.",
+          "Piscina ao ar livre com bar, 2 restaurantes, spa/massagem e amplas áreas abertas.",
+          "Cortesia de 1 apartamento Deluxe Duplo a partir de 20 quartos fechados."
+        ],
+        paymentPolicy: "50% para confirmação do bloqueio e 50% restante até 30 dias antes do check-in.",
+        cancellationPolicy: "Não reembolsável (casos de enfermidade analisados excepcionalmente pela gerência).",
+        convivencia: "Jardins, varandas e restaurante frente mar favorecem muito a integração informal.",
+        siteUrl: "https://aruanahotel.com.br/",
+        images: [
+          "https://aruanahotel.com.br/wp-content/uploads/2017/05/IMG_1119_HDR-1-scaled.jpg",
+          "https://aruanahotel.com.br/wp-content/uploads/2017/04/IMG_9740_HDR-2.jpg",
+          "https://cf.bstatic.com/xdata/images/hotel/max1024x768/432553589.jpg?k=3ba6f44743decac2ff04d50586d3efc395f4257d3e7d44f8f748a42db63705a0&o="
+        ]
+      },
+      {
+        id: "vidam",
+        name: "VIDAM Hotel Aracaju",
+        category: "orla",
+        profileLabel: "Alto Padrão / Luxo",
+        location: "Orla de Atalaia (Frente Mar)",
+        address: "Rua Dr. Bezerra de Menezes, 40 — Atalaia, Aracaju/SE",
+        bookingScore: "9,4",
+        bookingReviews: "1.217 avaliações",
+        refDaily: "R$ 685 a R$ 911",
+        quoteDaily: "R$ 885,25",
+        quotePackage: "R$ 3.541,00",
+        quoteNote: "Deluxe Twin (30m², vista residencial) já c/ 10% desconto (simulação 20 aptos)",
+        validity: "Consultar revalidação (proposta original até 28/11/2026)",
+        alertType: "info",
+        alertText: "Maior nota do Booking em Aracaju (9,4). Tarifário superior (R$ 1.770,50 por pessoa nas 4 noites).",
+        highlights: [
+          "Padrão luxo Transamerica Collection: rooftop com piscina de borda infinita, jacuzzi, spa e sauna.",
+          "Café da manhã renomado com 130 itens incluídos.",
+          "Apartamentos Deluxe Twin espaçosos (30 m²) com duas camas de casal.",
+          "Orçamento simulado para 20 quartos (R$ 70.920 total com 10% de desconto comercial)."
+        ],
+        paymentPolicy: "Sinal na confirmação conforme negociação com consultor comercial.",
+        cancellationPolicy: "Conforme regra tarifária específica do contrato de grupo.",
+        convivencia: "Rooftop panorâmico, lobby bar sofisticado, sala de jogos e auditórios.",
+        siteUrl: "https://www.letsatlantica.com.br/hotel/vidam-hotel-aracaju",
+        images: [
+          "https://cf.bstatic.com/xdata/images/hotel/max1024x768/560219778.jpg?k=085d7bfa7e4480c435aa488631e013b4393fc7f8c8b1d1ed9296402a9c32d20c&o=",
+          "https://cf.bstatic.com/xdata/images/hotel/max1024x768/336959227.jpg?k=e17e2cb37ac9aeb112e5c1cf8e238455d1713a58d7e69097b99d140da8acfa7d&o=",
+          "https://images.trvl-media.com/lodging/64000000/63860000/63851200/63851172/c2a15da4.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill"
+        ]
+      },
+      {
+        id: "makai",
+        name: "Makai Resort All Inclusive",
+        category: "retiro",
+        profileLabel: "Resort All-Inclusive (Ilha)",
+        location: "Barra dos Coqueiros (6 km de Aracaju)",
+        address: "Rodovia José de Campos, s/n — Barra dos Coqueiros/SE",
+        bookingScore: "8,3",
+        bookingReviews: "6.889 avaliações",
+        refDaily: "R$ 1.000 a R$ 1.158+",
+        quoteDaily: "Indisponível",
+        quotePackage: "Sem tarifa out/27",
+        quoteNote: "Central informou tarifas abertas apenas até 03/10/2027, sem previsão",
+        validity: "Aguardando abertura de tarifário",
+        alertType: "danger",
+        alertText: "Ainda não abriu tarifas para 20–24/10/2027. Sistema All-Inclusive (todas as refeições e bebidas).",
+        highlights: [
+          "Único resort All-Inclusive da região (refeições, petiscos e bebidas inclusos na diária).",
+          "Ampla área verde com lagos, 2 piscinas, quadra de tênis, sauna e bar de praia.",
+          "Fica na Barra dos Coqueiros (exige travessia da ponte para passeios e restaurantes em Aracaju).",
+          "Nota geral 8,3 no Booking (7,7 na pesquisa anterior) e ticket mais elevado."
+        ],
+        paymentPolicy: "Tarifário para segunda quinzena de outubro/2027 ainda não liberado pela central.",
+        cancellationPolicy: "Não informada para o período.",
+        convivencia: "Imersão total no resort (todos permanecem juntos nas refeições e áreas de lazer).",
+        siteUrl: "https://www.makairesort.com.br/",
+        images: [
+          "https://static.wixstatic.com/media/ac5113_d2dc519325994987b2ccaf9b2d687921~mv2.jpg/v1/fill/w_1280,h_720,al_c/ac5113_d2dc519325994987b2ccaf9b2d687921~mv2.jpg",
+          "https://cf.bstatic.com/xdata/images/hotel/max1024x768/745347890.jpg?k=82a7f9fca4e9d1430f16db2965af2db6ff44d138aa2e7b142e277da9870c2850&o=",
+          "https://cf.bstatic.com/xdata/images/hotel/max1024x768/153817310.jpg?k=2414a5b2fcdf150cffcc11fbcb0f3c9b1f993ae2161291f0b28bcf6a5b033e33&o="
+        ]
+      }
+    ];
+
+    // Render Cards
+    const grid = document.getElementById("hotelsGrid");
+    function renderCards(filter = "all") {
+      grid.innerHTML = "";
+      const filtered = filter === "all" ? hotels : hotels.filter(h => h.category === filter);
+      filtered.forEach(h => {
+        const alertClass = h.alertType === "danger" ? "alert-danger" : (h.alertType === "warn" ? "alert-warn" : "alert-info");
+        const card = document.createElement("article");
+        card.className = "hotel-card";
+        card.innerHTML = `
+          <div class="card-img-wrap">
+            <img src="${h.images[0]}" alt="Foto do ${h.name}" loading="lazy" />
+            <span class="tag-profile">${h.profileLabel}</span>
+            <span class="tag-score">Booking ${h.bookingScore}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-location">${h.location}</div>
+            <h3 class="card-title">${h.name}</h3>
+            <div class="price-box">
+              <div>
+                <div class="price-sub">Diária Duplo (Cotação)</div>
+                <div class="price-main">${h.quoteDaily}</div>
+              </div>
+              <div class="price-total">
+                <div class="price-sub">4 Noites (Casal)</div>
+                <strong>${h.quotePackage}</strong>
+              </div>
+            </div>
+            <div class="alert-pill ${alertClass}">${h.alertText}</div>
+            <ul class="card-highlights">
+              ${h.highlights.slice(0, 3).map(item => `<li>${item}</li>`).join("")}
+            </ul>
+            <div class="card-actions">
+              <button class="btn btn-primary" onclick="openHotelDetail('${h.id}')">Ver Ficha Completa</button>
+              <a class="btn btn-outline" href="${h.siteUrl}" target="_blank" rel="noopener">Site Oficial ↗</a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Render Comparison Table
+    const compBody = document.getElementById("comparisonBody");
+    hotels.forEach(h => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${h.name}</strong><br><span style="font-size:0.78rem; color:var(--ink-muted);">${h.profileLabel}</span></td>
+        <td>${h.location}</td>
+        <td><strong>${h.bookingScore}</strong><br><span style="font-size:0.78rem; color:var(--ink-muted);">${h.bookingReviews}</span></td>
+        <td>${h.refDaily}</td>
+        <td><strong style="color:var(--ocean-dark);">${h.quoteDaily}</strong></td>
+        <td><strong>${h.quotePackage}</strong><br><span style="font-size:0.78rem; color:var(--ink-muted);">${h.quoteNote}</span></td>
+        <td>${h.paymentPolicy}<br><span style="font-size:0.78rem; color:var(--coral);">${h.cancellationPolicy}</span></td>
+        <td><strong>${h.validity}</strong></td>
+      `;
+      compBody.appendChild(tr);
+    });
+
+    // Render Detail Selector & View
+    const detailSelectorBar = document.getElementById("detailSelectorBar");
+    const detailContainer = document.getElementById("hotelDetailContainer");
+
+    hotels.forEach((h, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "filter-chip" + (idx === 0 ? " active" : "");
+      btn.textContent = h.name.replace(" Aracaju", "").replace(" by Atlantica", "");
+      btn.dataset.hotelId = h.id;
+      btn.onclick = () => renderDetail(h.id);
+      detailSelectorBar.appendChild(btn);
+    });
+
+    function renderDetail(id) {
+      const h = hotels.find(item => item.id === id) || hotels[0];
+      document.querySelectorAll("#detailSelectorBar .filter-chip").forEach(b => {
+        b.classList.toggle("active", b.dataset.hotelId === h.id);
+      });
+
+      detailContainer.innerHTML = `
+        <div class="detail-hero">
+          <div class="detail-gallery">
+            <img src="${h.images[0]}" alt="Vista principal - ${h.name}">
+            <div class="detail-gallery-side">
+              <img src="${h.images[1]}" alt="Área de lazer - ${h.name}">
+              <img src="${h.images[2]}" alt="Estrutura - ${h.name}">
+            </div>
+          </div>
+          <div class="detail-content">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:1rem;">
+              <div>
+                <div class="card-location">${h.location} • ${h.profileLabel}</div>
+                <h3 style="font-size:1.75rem; color:var(--ocean-dark);">${h.name}</h3>
+                <p style="font-size:0.88rem; color:var(--ink-muted);">${h.address} • Nota Booking.com: <strong>${h.bookingScore}</strong> (${h.bookingReviews})</p>
+              </div>
+              <a href="${h.siteUrl}" target="_blank" rel="noopener" class="btn btn-primary">Acessar Site Oficial do Hotel ↗</a>
+            </div>
+
+            <div class="detail-grid">
+              <div class="info-panel">
+                <h4>💰 Cotação &amp; Valores (20 a 24/10/2027)</h4>
+                <p><strong>Diária Duplo (Grupo):</strong> ${h.quoteDaily}</p>
+                <p><strong>Pacote 4 Noites (Casal):</strong> ${h.quotePackage}</p>
+                <p style="margin-top:0.4rem; font-size:0.84rem; color:var(--ink-muted);">${h.quoteNote}</p>
+                <p style="margin-top:0.4rem; font-size:0.84rem;"><em>Referência pesquisa anterior:</em> ${h.refDaily}</p>
+              </div>
+
+              <div class="info-panel">
+                <h4>📋 Pagamento, Prazo &amp; Cancelamento</h4>
+                <p><strong>Validade da proposta:</strong> ${h.validity}</p>
+                <p style="margin-top:0.35rem;"><strong>Pagamento:</strong> ${h.paymentPolicy}</p>
+                <p style="margin-top:0.35rem;"><strong>Cancelamento:</strong> ${h.cancellationPolicy}</p>
+              </div>
+
+              <div class="info-panel">
+                <h4>🤝 Espaços de Convivência &amp; Lazer</h4>
+                <p>${h.convivencia}</p>
+              </div>
+            </div>
+
+            <div class="info-panel" style="margin-top:1.25rem; background:#fff;">
+              <h4>✨ Destaques da Infraestrutura</h4>
+              <ul>
+                ${h.highlights.map(item => `<li style="margin-bottom:0.35rem;">${item}</li>`).join("")}
+              </ul>
+            </div>
+            <p class="photo-note">* Imagens ilustrativas vinculadas aos acervos públicos de divulgação do hotel e portais de reserva.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function openHotelDetail(id) {
+      switchTab("detalhes");
+      renderDetail(id);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Tabs Navigation
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === tabId);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // Category Filters
+    document.querySelectorAll("#visao-geral .filter-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#visao-geral .filter-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        renderCards(chip.dataset.filter);
+      });
+    });
+
+    // Initial render
+    renderCards("all");
+    renderDetail("del-mar");
+  </script>
+</body>
+</html>
